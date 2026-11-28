@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Service;
 
 class PageController extends Controller
 {
@@ -18,7 +19,10 @@ class PageController extends Controller
 
     public function services()
     {
-        return view('pages.services');
+        $services = Service::get();
+        return view('pages.services', [
+            'services' => $services
+        ]);
     }
 
     // Show contact form to user

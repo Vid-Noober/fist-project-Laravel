@@ -28,3 +28,11 @@ Route::get('/rooms', [App\Http\Controllers\RoomController::class, 'index'])->nam
 
 // Category route
 Route::get('/categories', [App\Http\Controllers\CategoryController::class, 'index']);
+
+// Backend Routes
+
+Route::group([
+    'middleware' => 'auth'
+], function () {
+    Route::resource('backend/services', App\Http\Controllers\Backend\ServiceController::class);
+});
