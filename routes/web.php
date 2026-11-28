@@ -8,7 +8,23 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+// Pages
+Route::get(
+    '/',
+    [
+        App\Http\Controllers\PageController::class,
+        'home'
+    ]
+)->name('pages.home');
+
+Route::get('/about', [App\Http\Controllers\PageController::class, 'about'])->name('pages.about');
+Route::get('/services', [App\Http\Controllers\PageController::class, 'services'])->name('pages.services');
+Route::get('/contact', [App\Http\Controllers\PageController::class, 'contactForm'])->name('pages.contact_form');
+Route::post('/contact', [App\Http\Controllers\PageController::class, 'contact'])->name('pages.contact');
+Route::get('/thank-you', [App\Http\Controllers\PageController::class, 'thankYou'])->name('pages.thank_you');
+
+// Room page
+Route::get('/rooms', [App\Http\Controllers\RoomController::class, 'index'])->name('pages.room_index');
 
 // Category route
 Route::get('/categories', [App\Http\Controllers\CategoryController::class, 'index']);

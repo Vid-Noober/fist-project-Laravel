@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class PageController extends Controller
+{
+    public function home()
+    {
+        return view('pages.home');
+    }
+
+    public function about()
+    {
+        return view('pages.about');
+    }
+
+    public function services()
+    {
+        return view('pages.services');
+    }
+
+    // Show contact form to user
+    public function contactForm()
+    {
+        return view('pages.contact_form');
+    }
+
+    // Accept contact form submission
+    public function contact()
+    {
+        return redirect(route('pages.thank_you'));
+    }
+
+    public function thankYou()
+    {
+        return view('pages.thank_you');
+    }
+}
