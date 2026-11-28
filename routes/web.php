@@ -35,4 +35,6 @@ Route::group([
     'middleware' => 'auth'
 ], function () {
     Route::resource('backend/services', App\Http\Controllers\Backend\ServiceController::class);
+    Route::resource('backend/room-types', App\Http\Controllers\Backend\RoomTypeController::class);
+    Route::resource('backend/rooms', App\Http\Controllers\Backend\RoomController::class);
 });
