@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\RoomType;
 
 class RoomController extends Controller
 {
     public function index()
-    {
-        return view('pages.rooms.index');
-    }
+{
+    $roomTypes = RoomType::all();
+
+    return view('pages.rooms.index', compact('roomTypes'));
+}
 }

@@ -23,22 +23,29 @@ class RoomTypeController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->all();
-        $accessoriesResult = array_reduce(
-            explode(',', $data['accessories']),
-            static function (array $carry, string $pair): array {
-                [$key, $value] = array_pad(explode(':', $pair, 2), 2, null);
-                $key = trim($key);
+        // dd($request->all());
 
-                if ($key !== '') {
-                    $carry[$key] = $value !== null ? trim($value) : null;
-                }
-                return $carry;
-            },
-            []
-        );
-        $data['accessories'] = $accessoriesResult;
+        // CHANGED: validate instead of $request->all()
+        $data = $request->validate([
+            'thumbnail'     => 'required|image|max:2048', // max 2 MB
+            'price'         => 'required|numeric|min:0',
+            'name'          => 'required|string|max:255',
+            'star'          => 'required|integer|between:1,5',
+            'accessories'   => 'nullable|array',
+            'accessories.*' => 'string',
+            'description'   => 'nullable|string',
+
+        ]);
+
+        // ADDED: upload the image and save its path
+        $data['thumbnail'] = $request->file('thumbnail')->store('room-types', 'public');
+
+        // CHANGED: the selector already sends an array, so explode/array_reduce is removed
+        $data['accessories'] = $data['accessories'] ?? [];
+
         RoomType::create($data);
+
         return redirect(route('room-types.index'));
+        
     }
 }
