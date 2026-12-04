@@ -65,8 +65,17 @@
                             </ul>
                         </td>
                         <td>{{ $roomType->description }}</td>
-                        <td>
+                        <td class="text-nowrap">
+                                <a href="{{ route('room-types.edit', $roomType) }}" class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
 
+                            <form action="{{ route('room-types.destroy', $roomType) }}" method="POST"
+                                class="d-inline" onsubmit="return confirm('Are you sure you want to delete?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
                         </td>
                     </tr>
                     @endforeach
