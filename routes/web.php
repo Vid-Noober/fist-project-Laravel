@@ -29,11 +29,29 @@ Route::get('/rooms', [App\Http\Controllers\RoomController::class, 'index'])->nam
 // Category route
 Route::get('/categories', [App\Http\Controllers\CategoryController::class, 'index']);
 
+Route::middleware('auth')->group(function () {
+    Route::get('/bookings/create', [App\Http\Controllers\BookingController::class, 'create'])
+        ->name('bookings.create');
+    Route::get('/my-bookings', [App\Http\Controllers\BookingController::class, 'mine'])
+        ->name('bookings.mine');
+
+    Route::post('/bookings', [App\Http\Controllers\BookingController::class, 'store'])
+        ->name('bookings.store');
+});
+
+Route::get('/bookings/{booking}/confirm', [App\Http\Controllers\BookingController::class, 'confirm'])
+    ->middleware('signed')
+    ->name('bookings.confirm');
+
 // Backend Routes
 
 Route::group([
     'middleware' => ['auth', 'role:admin,owner']
 ], function () {
+    Route::get('backend/bookings', [App\Http\Controllers\Backend\BookingController::class, 'index'])
+        ->name('backend.bookings.index');
+    Route::patch('backend/bookings/{booking}/decision', [App\Http\Controllers\Backend\BookingController::class, 'decide'])
+        ->name('backend.bookings.decide');
     Route::resource('backend/services', App\Http\Controllers\Backend\ServiceController::class);
     Route::resource('backend/room-types', App\Http\Controllers\Backend\RoomTypeController::class);
     Route::resource('backend/rooms', App\Http\Controllers\Backend\RoomController::class);

@@ -92,14 +92,24 @@
                                 <div class="nav-item dropdown">
                                     <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
                                     <div class="dropdown-menu rounded-0 m-0">
-                                        <a href="booking.html" class="dropdown-item">Booking</a>
+                                        <a href="{{ route('bookings.create') }}" class="dropdown-item">Booking</a>
+                                        @auth
+                                            <a href="{{ route('bookings.mine') }}" class="dropdown-item">My Bookings</a>
+                                        @endauth
                                         <a href="team.html" class="dropdown-item">Our Team</a>
                                         <a href="testimonial.html" class="dropdown-item">Testimonial</a>
                                     </div>
                                 </div>
                                 <a href="contact.html" class="nav-item nav-link">Contact</a>
                             </div>
-                            <a href="https://htmlcodex.com/hotel-html-template-pro" class="btn btn-primary rounded-0 py-4 px-md-5 d-none d-lg-block">Premium Version<i class="fa fa-arrow-right ms-3"></i></a>
+                            @auth
+                                <form action="{{ route('logout') }}" method="POST" class="m-0">
+                                    @csrf
+                                    <button type="submit" class="btn btn-primary rounded-0 py-3 px-md-4">Sign Out</button>
+                                </form>
+                            @else
+                                <a href="{{ route('login') }}" class="btn btn-primary rounded-0 py-3 px-md-4">Login</a>
+                            @endauth
                         </div>
                     </nav>
                 </div>
