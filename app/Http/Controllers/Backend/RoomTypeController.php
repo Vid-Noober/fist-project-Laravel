@@ -26,7 +26,7 @@ class RoomTypeController extends Controller
     {
         // dd($request->all());
 
-        // CHANGED: validate instead of $request->all()
+        //  validate 
         $data = $request->validate([
             'thumbnail'     => 'required|image|max:2048', // max 2 MB
             'price'         => 'required|numeric|min:0',
@@ -38,10 +38,10 @@ class RoomTypeController extends Controller
 
         ]);
 
-        // ADDED: upload the image and save its path
+        //  upload the image and save its path
         $data['thumbnail'] = $request->file('thumbnail')->store('room-types', 'public');
 
-        // CHANGED: the selector already sends an array, so explode/array_reduce is removed
+        //  the selector already sends an array, so explode/array_reduce is removed
         $data['accessories'] = $data['accessories'] ?? [];
 
         RoomType::create($data);
