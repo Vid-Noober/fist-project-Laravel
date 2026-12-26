@@ -33,7 +33,7 @@
                     <div class="room-item shadow rounded overflow-hidden h-100">
                         <div class="position-relative">
                             <img class="img-fluid w-100"
-                                 src="{{ asset('storage/' . $roomType->thumbnail) }}"
+                                 src="{{ str_starts_with($roomType->thumbnail, 'theme/') ? asset($roomType->thumbnail) : asset('storage/' . $roomType->thumbnail) }}"
                                  alt="{{ $roomType->name }}">
                             <small class="position-absolute start-0 top-100 translate-middle-y bg-primary text-white rounded py-1 px-3 ms-4">
                                 ${{ number_format($roomType->price, 2) }}/Night

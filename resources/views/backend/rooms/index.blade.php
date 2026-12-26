@@ -23,6 +23,12 @@
             <h6 class="section-title text-center text-primary text-uppercase">Room Management</h6>
             <h1 class="mb-5">Rooms</h1>
         </div>
+        @if (session('success'))
+            <div class="alert alert-success" role="alert">{{ session('success') }}</div>
+        @endif
+        <div class="mb-3 text-end">
+            <a href="{{ route('rooms.create') }}" class="btn btn-primary">+ Add Room</a>
+        </div>
         <div class="row g-4">
             <table class="table table-bordered table-responsive">
                 <thead>
@@ -31,6 +37,7 @@
                         <th>Title</th>
                         <th>Floor</th>
                         <th>Room Type</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -40,10 +47,19 @@
                         <td>{{ $room->title }}</td>
                         <td>{{ $room->floor }}</td>
                         <td>{{ $room->roomType?->name ?? 'Unknown' }}</td>
+                        <td class="text-nowrap">
+                            <a href="{{ route('rooms.edit', $room) }}" class="btn btn-warning btn-sm">Edit</a>
+                            <form action="{{ route('rooms.destroy', $room) }}" method="POST" class="d-inline"
+                                  onsubmit="return confirm('Delete this room?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="4" class="text-center">No rooms found.</td>
+                        <td colspan="5" class="text-center">No rooms found.</td>
                     </tr>
                     @endforelse
                 </tbody>
