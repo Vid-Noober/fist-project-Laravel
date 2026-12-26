@@ -32,7 +32,7 @@ Route::get('/categories', [App\Http\Controllers\CategoryController::class, 'inde
 // Backend Routes
 
 Route::group([
-    'middleware' => 'auth'
+    'middleware' => ['auth', 'role:admin,owner']
 ], function () {
     Route::resource('backend/services', App\Http\Controllers\Backend\ServiceController::class);
     Route::resource('backend/room-types', App\Http\Controllers\Backend\RoomTypeController::class);
